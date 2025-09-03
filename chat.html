@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TARTI - Набоков</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="brand-circle"></div>
+                <span class="brand-text">TARTI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#team">Веб-разработка</a></li>
+                <li><a href="index.html#services">Услуги</a></li>
+                <li><a href="index.html#portfolio">Портфолио</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+                <li><a href="chat.html" class="chat-nav-btn active">Набоков</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Chat Section -->
+    <section class="chat-section">
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="chat-title">НАБОКОВ</div>
+                <div class="chat-buttons">
+                    <button class="api-btn">API</button>
+                    <button class="huggingface-btn">Hugging Face</button>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Привет! Как дела?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-section">
+                <input type="text" id="chat-input" placeholder="Введите ваше сообщение..." class="chat-input">
+                <button id="send-button" class="send-button">Отправить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-circle"></div>
+                <span>TARTI</span>
+            </div>
+            <p>&copy; 2024 TARTI. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Чат с GPT функциональность
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-button');
+
+            // Функция добавления сообщения пользователя
+            function addUserMessage(message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user-message';
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <p>${message}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Функция добавления сообщения бота
+            function addBotMessage(message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot-message';
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <p>${message}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Обработчик отправки сообщения
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addUserMessage(message);
+                    chatInput.value = '';
+                    
+                    // Показываем индикатор загрузки
+                    const loadingDiv = document.createElement('div');
+                    loadingDiv.className = 'message bot-message loading';
+                    loadingDiv.innerHTML = '<div class="message-content"><p>Думаю...</p></div>';
+                    chatMessages.appendChild(loadingDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // Отправляем запрос к нашему серверу (безопасно!)
+                    fetch('/api/chat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            message: message
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Убираем индикатор загрузки
+                        chatMessages.removeChild(loadingDiv);
+
+                        if (data.response) {
+                            addBotMessage(data.response);
+                        } else if (data.error) {
+                            addBotMessage('Ошибка: ' + data.error);
+                        } else {
+                            addBotMessage('Извините, произошла ошибка. Попробуйте еще раз.');
+                        }
+                    })
+                    .catch(error => {
+                        // Убираем индикатор загрузки
+                        chatMessages.removeChild(loadingDiv);
+                        
+                        console.error('Error:', error);
+                        addBotMessage('Извините, произошла ошибка соединения. Попробуйте еще раз.');
+                    });
+                }
+            }
+
+            // Обработчики событий
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Фокус на поле ввода
+            chatInput.focus();
+
+            // Мобильное меню
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+
+        });
+    </script>
+</body>
+</html> 

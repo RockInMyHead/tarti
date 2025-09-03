@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarti - IT Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="brand-circle"></div>
+                <span class="brand-text">TARTI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#team">Веб-разработка</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#portfolio">Портфолио</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li><a href="chat.html" class="chat-nav-btn">Набоков</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Mathematical Functions Plotter -->
+        <div class="function-plotter">
+            <!-- Control buttons for manual clearing -->
+            <div class="plot-controls">
+                <button id="clear-all-functions" class="control-btn">Очистить все графики</button>
+                <div class="function-count" id="function-count">Графиков: 0/4</div>
+            </div>
+            <svg class="function-graph" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+                <!-- Coordinate System -->
+                <g class="coordinate-system">
+                    <!-- X-axis -->
+                    <line x1="200" y1="600" x2="1000" y2="600" stroke="#000" stroke-width="2" opacity="0.3"/>
+                    <!-- Y-axis -->
+                    <line x1="200" y1="100" x2="200" y2="600" stroke="#000" stroke-width="2" opacity="0.3"/>
+                    
+                    <!-- Grid lines -->
+                    <g class="grid-lines" opacity="0.1">
+                        <line x1="200" y1="500" x2="1000" y2="500" stroke="#000" stroke-width="1"/>
+                        <line x1="200" y1="400" x2="1000" y2="400" stroke="#000" stroke-width="1"/>
+                        <line x1="200" y1="300" x2="1000" y2="300" stroke="#000" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="1000" y2="200" stroke="#000" stroke-width="1"/>
+                        <line x1="300" y1="100" x2="300" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="400" y1="100" x2="400" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="500" y1="100" x2="500" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="600" y1="100" x2="600" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="700" y1="100" x2="700" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="800" y1="100" x2="800" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="900" y1="100" x2="900" y2="600" stroke="#000" stroke-width="1"/>
+                    </g>
+                    
+                    <!-- Axis labels -->
+                    <text x="1020" y="605" fill="#000" font-size="14" opacity="0.5">x</text>
+                    <text x="195" y="90" fill="#000" font-size="14" opacity="0.5">y</text>
+                    <text x="195" y="605" fill="#000" font-size="14" opacity="0.5">0</text>
+                    <text x="295" y="615" fill="#000" font-size="12" opacity="0.4">1</text>
+                    <text x="395" y="615" fill="#000" font-size="12" opacity="0.4">2</text>
+                    <text x="495" y="615" fill="#000" font-size="12" opacity="0.4">3</text>
+                    <text x="595" y="615" fill="#000" font-size="12" opacity="0.4">4</text>
+                    <text x="695" y="615" fill="#000" font-size="12" opacity="0.4">5</text>
+                    <text x="795" y="615" fill="#000" font-size="12" opacity="0.4">6</text>
+                    <text x="895" y="615" fill="#000" font-size="12" opacity="0.4">7</text>
+                    <text x="995" y="615" fill="#000" font-size="12" opacity="0.4">8</text>
+                </g>
+
+                <!-- Function curve will be added here dynamically -->
+                <g id="function-curves"></g>
+
+                <!-- Function Labels will be added here dynamically -->
+                <g id="function-labels"></g>
+            </svg>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">IT РЕШЕНИЯ</h1>
+                <p class="hero-subtitle">Инновационные технологии для вашего бизнеса</p>
+                <div class="hero-arrow">→</div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-circle"></div>
+                <div class="hero-lines">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2>О НАС</h2>
+        </div>
+        <div class="section-arrow">→</div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Мы создаем инновационные IT решения, которые помогают бизнесу расти и развиваться в цифровом мире.</p>
+                <p>Наша команда экспертов специализируется на разработке программного обеспечения, веб-приложений и мобильных решений.</p>
+            </div>
+            <div class="about-text-secondary">
+                <p>На фотографии изображен один из первых компьютеров - ЭНИАК и с ним работает программист. Мы это к тому что тоже используем современные технологии.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="section-header">
+            <h2>ПРОГРАММИРОВАНИЕ ЭТО ИСКУССТВО</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-description-block">
+                <h3>Программирование это искусство?</h3>
+                <p>Мы стремимся к созданию не просто функциональных, но и эстетически совершенных веб-сайтов. Мы верим, что разработка — это тоже форма искусства, где каждая деталь имеет значение.</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-header">
+            <h2>УСЛУГИ</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Веб-разработка</h3>
+                <p>Создание современных веб-сайтов и веб-приложений</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Мобильные приложения</h3>
+                <p>Разработка iOS и Android приложений</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <h3>Облачные решения</h3>
+                <p>Миграция и оптимизация облачной инфраструктуры</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Sales Assistant Section -->
+    <section id="portfolio" class="ai-sales">
+        <div class="section-header">
+            <h2>ИИ ПРОДАВЕЦ</h2>
+        </div>
+        <div class="ai-sales-content">
+            <div class="ai-description">
+                <h3>Ваш персональный ИИ-ассистент по продажам</h3>
+                <p>Современный искусственный интеллект, который поможет вам:</p>
+                <ul>
+                    <li>✨ Автоматизировать процесс продаж</li>
+                    <li>🎯 Персонализировать предложения для клиентов</li>
+                    <li>📈 Увеличить конверсию и эффективность</li>
+                    <li>⏰ Экономить время на рутинных задачах</li>
+                    <li>💬 Общаться с клиентами 24/7</li>
+                </ul>
+                <p class="ai-features">
+                    <strong>Технологии:</strong> Нейронные сети, машинное обучение, естественная обработка языка
+                </p>
+            </div>
+            <div class="ai-widget">
+                <div id="elevenlabs-widget-container" style="width: 100%; height: 100%; border-radius: 15px; overflow: hidden;">
+                    <!-- ElevenLabs widget will be loaded here -->
+                    <!-- Fallback widget if JavaScript fails -->
+                    <elevenlabs-convai agent-id="agent_1901k224ss7jfkatyv353hwd1cmb" style="width: 100%; height: 100%; border-radius: 15px; display: block;"></elevenlabs-convai>
+                </div>
+                <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <div class="section-header">
+            <h2>ТАЙМЛАЙН</h2>
+            <div class="section-arrow">↑</div>
+        </div>
+        <div class="timeline-content">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-text">
+                    <h3>2022</h3>
+                    <p>Основание компании</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-text">
+                    <h3>2023</h3>
+                    <p>Первый крупный проект</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-text">
+                    <h3>2024</h3>
+                    <p>Расширение команды</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <h2>КОНТАКТЫ</h2>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>info@tarti.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Телефон</h3>
+                    <p>+7 (999) 123-45-67</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Адрес</h3>
+                    <p>Москва, ул. Примерная, 123</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Сообщение" required></textarea>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-circle"></div>
+                <span>TARTI</span>
+            </div>
+            <p>&copy; 2024 TARTI. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="ai-function-generator.js"></script>
+    <script src="function-plotter.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Инициализация AI построителя графиков с автоматической генерацией
+        document.addEventListener('DOMContentLoaded', function() {
+            const plotter = new FunctionPlotter();
+            const aiGenerator = new AIFunctionGenerator('YOUR_OPENAI_API_KEY_HERE');
+
+            let currentFunctionIndex = 0;
+            let isGenerating = false;
+
+            // Функция обновления счетчика функций
+            function updateFunctionCount() {
+                const count = plotter.getPlottedFunctions().length;
+                const functionCount = document.getElementById('function-count');
+                functionCount.textContent = `Графиков: ${count}/3`;
+            }
+
+            // Функция автоматической генерации и отображения функций
+            async function autoGenerateAndDisplay() {
+                if (isGenerating) return;
+                isGenerating = true;
+
+                try {
+                    console.log('Генерирую новую функцию...');
+
+                    // Проверяем количество существующих функций
+                    if (plotter.getPlottedFunctions().length >= 3) {
+                        // Убираем самый старый график если лимит достигнут
+                        const functions = plotter.getPlottedFunctions();
+                        if (functions.length > 0) {
+                            plotter.removeFunction(functions[0].id);
+                            updateFunctionCount();
+                            console.log('Удален самый старый график (лимит 3 достигнут)');
+                        }
+                    }
+
+                    // Генерируем новую функцию
+                    const functionData = await aiGenerator.generateRandomFunction();
+
+                    // Отображаем функцию
+                    plotter.plotFunction(functionData.expression);
+
+                    // Обновляем счетчик
+                    updateFunctionCount();
+
+                    console.log(`Отображена функция: ${functionData.expression}`);
+                    console.log(`Описание: ${functionData.description}`);
+
+                    currentFunctionIndex++;
+
+                } catch (error) {
+                    console.error('Ошибка при генерации функции:', error);
+                    // Пропускаем эту итерацию, продолжаем автоматическую генерацию
+                    console.log('Продолжаю автоматическую генерацию...');
+                } finally {
+                    isGenerating = false;
+                }
+            }
+
+            // Автоматическая генерация функций каждые 5 секунд
+            setInterval(autoGenerateAndDisplay, 5000);
+
+            // Начальная функция через 1 секунду
+            setTimeout(autoGenerateAndDisplay, 1000);
+
+            // Дополнительная генерация через 8 секунд для разнообразия
+            setTimeout(() => {
+                setInterval(() => {
+                    autoGenerateAndDisplay();
+                }, 8000);
+            }, 8000);
+
+            // Обработчик кнопки очистки всех графиков
+            document.getElementById('clear-all-functions').addEventListener('click', function() {
+                plotter.clearFunctions();
+                updateFunctionCount();
+                console.log('Все графики очищены пользователем');
+            });
+
+            console.log('🚀 AI генератор функций запущен! Функции будут меняться автоматически каждые 5-8 секунд.');
+        });
+
+
+    </script>
+</body>
+</html> 

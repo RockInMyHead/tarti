@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-Продавец - Ваш персональный помощник по продажам</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="brand-circle">
+                    <i class="fas fa-shopping-cart" style="color: #28a745;"></i>
+                </div>
+                <span class="brand-text">ИИ-Продавец</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="chat.html">Общий чат</a></li>
+                <li><a href="voice-chat.html">Голосовой чат</a></li>
+                <li><a href="sales-ai-chat.html" class="sales-nav-btn active">🎯 ИИ-Продавец</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sales AI Chat Section -->
+    <section class="chat-section">
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-chart-line"></i>
+                    ИИ-ПРОДАВЕЦ
+                    <span class="subtitle">Персональный ассистент по продажам</span>
+                </div>
+                <div class="chat-buttons">
+                    <button class="sales-mode-btn active" data-mode="consultant">
+                        <i class="fas fa-user-tie"></i> Консультант
+                    </button>
+                    <button class="sales-mode-btn" data-mode="closer">
+                        <i class="fas fa-handshake"></i> Закрывщик
+                    </button>
+                    <button class="sales-mode-btn" data-mode="trainer">
+                        <i class="fas fa-graduation-cap"></i> Тренер
+                    </button>
+                </div>
+            </div>
+
+            <div class="sales-stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <span>Клиентов: <strong id="clients-count">0</strong></span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Продажи: <strong id="sales-amount">0₽</strong></span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-percentage"></i>
+                    <span>Конверсия: <strong id="conversion-rate">0%</strong></span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message welcome-message">
+                    <div class="message-content">
+                        <div class="sales-welcome">
+                            <i class="fas fa-rocket"></i>
+                            <h3>Добро пожаловать в ИИ-Продавец!</h3>
+                            <p>Я ваш персональный ассистент по продажам. Выберите режим работы:</p>
+                            <div class="mode-description">
+                                <div class="mode-item">
+                                    <i class="fas fa-user-tie"></i>
+                                    <strong>Консультант:</strong> Помогаю выявлять потребности клиента
+                                </div>
+                                <div class="mode-item">
+                                    <i class="fas fa-handshake"></i>
+                                    <strong>Закрывщик:</strong> Помогаю закрывать сделки
+                                </div>
+                                <div class="mode-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <strong>Тренер:</strong> Обучаю техникам продаж
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-section">
+                <div class="sales-input-wrapper">
+                    <select id="product-category" class="product-select">
+                        <option value="">Выберите категорию продукта</option>
+                        <option value="electronics">Электроника</option>
+                        <option value="clothing">Одежда</option>
+                        <option value="services">Услуги</option>
+                        <option value="software">Программное обеспечение</option>
+                        <option value="real_estate">Недвижимость</option>
+                        <option value="automotive">Автомобили</option>
+                        <option value="other">Другое</option>
+                    </select>
+                    <input type="text" id="chat-input" placeholder="Опишите ситуацию с клиентом..." class="chat-input">
+                </div>
+                <div class="input-buttons">
+                    <button id="send-button" class="send-button">
+                        <i class="fas fa-paper-plane"></i> Отправить
+                    </button>
+                    <button id="voice-send-btn" class="voice-send-btn" title="Отправить с голосом">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button id="voice-record-btn" class="voice-record-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="tips-btn" class="tips-btn">
+                        <i class="fas fa-lightbulb"></i> Советы
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sales Tips Panel -->
+            <div class="sales-tips-panel" id="sales-tips-panel" style="display: none;">
+                <div class="tips-header">
+                    <h4><i class="fas fa-lightbulb"></i> Советы по продажам</h4>
+                    <button class="close-tips-btn">×</button>
+                </div>
+                <div class="tips-content">
+                    <div class="tip-category">
+                        <h5>🗣️ Техники убеждения:</h5>
+                        <ul>
+                            <li>Используйте принцип взаимности</li>
+                            <li>Создавайте срочность</li>
+                            <li>Предоставляйте социальное доказательство</li>
+                        </ul>
+                    </div>
+                    <div class="tip-category">
+                        <h5>🎯 Работа с возражениями:</h5>
+                        <ul>
+                            <li>Подтверждайте возражения клиента</li>
+                            <li>Задавайте уточняющие вопросы</li>
+                            <li>Предлагайте альтернативы</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-circle">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <span>ИИ-Продавец</span>
+            </div>
+            <p>&copy; 2024 TARTI. Персональный ИИ-ассистент по продажам.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ИИ-Продавец функциональность
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-button');
+            const productCategory = document.getElementById('product-category');
+            const salesModeBtns = document.querySelectorAll('.sales-mode-btn');
+            const tipsBtn = document.getElementById('tips-btn');
+            const tipsPanel = document.getElementById('sales-tips-panel');
+            const closeTipsBtn = document.querySelector('.close-tips-btn');
+            const voiceSendBtn = document.getElementById('voice-send-btn');
+
+            let currentMode = 'consultant';
+            let conversationHistory = [];
+            let voiceEnabled = false;
+            let salesStats = {
+                clients: 0,
+                sales: 0,
+                conversion: 0
+            };
+
+            // Обновление статистики
+            function updateStats() {
+                document.getElementById('clients-count').textContent = salesStats.clients;
+                document.getElementById('sales-amount').textContent = salesStats.sales + '₽';
+                document.getElementById('conversion-rate').textContent = salesStats.conversion + '%';
+            }
+
+            // Переключение режимов работы
+            salesModeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    salesModeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentMode = this.dataset.mode;
+
+                    // Добавляем системное сообщение о смене режима
+                    const modeNames = {
+                        'consultant': 'Консультант',
+                        'closer': 'Закрывщик сделок',
+                        'trainer': 'Тренер по продажам'
+                    };
+
+                    addBotMessage(`🔄 Переключено в режим: ${modeNames[currentMode]}`);
+                });
+            });
+
+            // Функция добавления сообщения пользователя
+            function addUserMessage(message, category = '') {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user-message';
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        ${category ? `<div class="message-category"><i class="fas fa-tag"></i> ${category}</div>` : ''}
+                        <p>${message}</p>
+                        <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Функция воспроизведения голоса
+            function playVoice(audioBase64) {
+                if (audioBase64) {
+                    const audioData = `data:audio/mpeg;base64,${audioBase64}`;
+                    const audio = new Audio(audioData);
+                    audio.play().catch(e => console.error('Ошибка воспроизведения:', e));
+                }
+            }
+
+            // Функция добавления сообщения бота
+            function addBotMessage(message, type = 'normal', audioBase64 = null) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message bot-message ${type}`;
+                let audioControls = '';
+
+                if (audioBase64) {
+                    audioControls = `
+                        <div class="voice-controls">
+                            <button class="voice-play-btn" onclick="playVoice('${audioBase64}')">
+                                <i class="fas fa-volume-up"></i> Прослушать
+                            </button>
+                        </div>
+                    `;
+                }
+
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-text">
+                            <p>${message}</p>
+                            ${audioControls}
+                            <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                        </div>
+                        <div class="message-actions">
+                            <button class="action-btn" onclick="copyMessage(this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Добавляем в историю
+                conversationHistory.push({
+                    role: 'assistant',
+                    content: message,
+                    timestamp: new Date()
+                });
+
+                // Автоматически воспроизводим голос, если он доступен и включен
+                if (audioBase64 && voiceEnabled) {
+                    setTimeout(() => playVoice(audioBase64), 1000);
+                }
+            }
+
+            // Копирование сообщения
+            window.copyMessage = function(btn) {
+                const messageText = btn.closest('.message-content').querySelector('.message-text p').textContent;
+                navigator.clipboard.writeText(messageText).then(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i>';
+                    setTimeout(() => {
+                        btn.innerHTML = '<i class="fas fa-copy"></i>';
+                    }, 1000);
+                });
+            };
+
+            // Получение промпта для текущего режима
+            function getModePrompt(mode, userMessage, category) {
+                const basePrompts = {
+                    consultant: `Ты - опытный консультант по продажам. Твоя задача - помочь выявить потребности клиента и подобрать оптимальное решение.
+
+ПРАВИЛА РАБОТЫ:
+1. Задавай уточняющие вопросы чтобы лучше понять потребности
+2. Предлагай несколько вариантов решений
+3. Используй технику "чувство-неудовлетворенность-решение"
+4. Будь дружелюбен и профессионален
+5. Стремись к долгосрочным отношениям с клиентом
+
+Пользователь сказал: "${userMessage}"
+${category ? `Категория продукта: ${category}` : ''}
+
+Дай конкретные рекомендации по работе с этим клиентом.`,
+
+                    closer: `Ты - мастер закрытия сделок. Твоя задача - помочь завершить продажу успешно.
+
+ПРАВИЛА РАБОТЫ:
+1. Создай ощущение срочности
+2. Используй принцип взаимности
+3. Предлагай ограниченные предложения
+4. Работаешь с возражениями уверенно
+5. Стремишься к немедленному закрытию сделки
+
+Пользователь сказал: "${userMessage}"
+${category ? `Категория продукта: ${category}` : ''}
+
+Дай скрипт закрытия сделки для этой ситуации.`,
+
+                    trainer: `Ты - тренер по продажам. Твоя задача - обучать техникам и стратегиям продаж.
+
+ПРАВИЛА РАБОТЫ:
+1. Объясняй техники простым языком
+2. Приводи примеры из практики
+3. Давай конкретные упражнения
+4. Мотивируй на постоянное развитие
+5. Делись лучшими практиками
+
+Пользователь сказал: "${userMessage}"
+${category ? `Категория продукта: ${category}` : ''}
+
+Дай обучение по этой теме продаж.`
+                };
+
+                return basePrompts[mode] || basePrompts.consultant;
+            }
+
+            // Обработчик отправки сообщения
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                const category = productCategory.value;
+
+                if (message) {
+                    const categoryName = category ? productCategory.options[productCategory.selectedIndex].text : '';
+                    addUserMessage(message, categoryName);
+                    chatInput.value = '';
+
+                    // Добавляем в историю
+                    conversationHistory.push({
+                        role: 'user',
+                        content: message,
+                        category: category,
+                        timestamp: new Date()
+                    });
+
+                    // Показываем индикатор загрузки
+                    const loadingDiv = document.createElement('div');
+                    loadingDiv.className = 'message bot-message loading';
+                    loadingDiv.innerHTML = '<div class="message-content"><p>Анализирую ситуацию...</p></div>';
+                    chatMessages.appendChild(loadingDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // Отправляем запрос к API ИИ-продавца
+                    const prompt = getModePrompt(currentMode, message, category);
+
+                    fetch('/api/sales-ai', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            message: message,
+                            category: category,
+                            mode: currentMode,
+                            prompt: prompt,
+                            voice: voiceEnabled,
+                            history: conversationHistory.slice(-5) // Последние 5 сообщений
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Убираем индикатор загрузки
+                        chatMessages.removeChild(loadingDiv);
+
+                        if (data.response) {
+                            addBotMessage(data.response, 'normal', data.audio_base64);
+                            salesStats.clients += 1;
+                            updateStats();
+
+                            if (data.voice_error) {
+                                console.warn('Voice synthesis error:', data.voice_error);
+                            }
+                        } else if (data.error) {
+                            addBotMessage('❌ Ошибка: ' + data.error);
+                        } else {
+                            addBotMessage('Извините, произошла ошибка. Попробуйте еще раз.');
+                        }
+                    })
+                    .catch(error => {
+                        // Убираем индикатор загрузки
+                        chatMessages.removeChild(loadingDiv);
+
+                        console.error('Error:', error);
+                        addBotMessage('❌ Ошибка соединения. Проверьте подключение к интернету.');
+                    });
+                }
+            }
+
+            // Управление панелью советов
+            tipsBtn.addEventListener('click', function() {
+                tipsPanel.style.display = tipsPanel.style.display === 'none' ? 'block' : 'none';
+            });
+
+            closeTipsBtn.addEventListener('click', function() {
+                tipsPanel.style.display = 'none';
+            });
+
+            // Функция отправки с голосом
+            function sendMessageWithVoice() {
+                voiceEnabled = true;
+                sendMessage();
+                voiceEnabled = false; // Сбрасываем после отправки
+            }
+
+            // Обработчики событий
+            sendButton.addEventListener('click', sendMessage);
+            voiceSendBtn.addEventListener('click', sendMessageWithVoice);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Фокус на поле ввода
+            chatInput.focus();
+
+            // Мобильное меню
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+
+            // Инициализация
+            updateStats();
+        });
+    </script>
+
+    <style>
+        .sales-nav-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sales-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .sales-mode-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            color: #6c757d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .sales-mode-btn.active {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-color: #007bff;
+            color: white;
+        }
+
+        .sales-mode-btn i {
+            margin-right: 5px;
+        }
+
+        .sales-stats {
+            display: flex;
+            justify-content: space-around;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: #495057;
+        }
+
+        .stat-item i {
+            font-size: 24px;
+            color: #28a745;
+            margin-bottom: 5px;
+        }
+
+        .sales-welcome {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .sales-welcome i {
+            font-size: 48px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .mode-description {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mode-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+
+        .mode-item i {
+            color: #28a745;
+            margin-right: 10px;
+        }
+
+        .sales-input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product-select {
+            flex: 0 0 250px;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .input-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .voice-send-btn, .voice-record-btn, .tips-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voice-send-btn:hover, .voice-record-btn:hover, .tips-btn:hover {
+            background: #5a6268;
+            transform: scale(1.1);
+        }
+
+        .voice-send-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .voice-send-btn:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+        }
+
+        .sales-tips-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .tips-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .close-tips-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .tips-content {
+            padding: 15px;
+        }
+
+        .tip-category {
+            margin-bottom: 15px;
+        }
+
+        .tip-category h5 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .tip-category ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .message-category {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .bot-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .message-actions {
+            margin-left: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .message:hover .message-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #f8f9fa;
+            color: #28a745;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .voice-controls {
+            margin-top: 8px;
+        }
+
+        .voice-play-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .voice-play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .voice-play-btn i {
+            margin-right: 5px;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 4px solid #28a745;
+        }
+
+        @media (max-width: 768px) {
+            .sales-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .sales-input-wrapper {
+                flex-direction: column;
+            }
+
+            .product-select {
+                flex: 1;
+            }
+
+            .mode-description {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

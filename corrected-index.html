@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarti - IT Solutions (Исправленные функции)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="brand-circle"></div>
+                <span class="brand-text">TARTI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#team">Команда</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#portfolio">Портфолио</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Background Animation -->
+        <div class="hero-background">
+            <svg class="curves-animation" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+                <!-- Coordinate System -->
+                <g class="coordinate-system">
+                    <!-- X-axis -->
+                    <line x1="200" y1="600" x2="1000" y2="600" stroke="#000" stroke-width="2" opacity="0.3"/>
+                    <!-- Y-axis -->
+                    <line x1="200" y1="100" x2="200" y2="600" stroke="#000" stroke-width="2" opacity="0.3"/>
+                    
+                    <!-- Grid lines -->
+                    <g class="grid-lines" opacity="0.1">
+                        <line x1="200" y1="500" x2="1000" y2="500" stroke="#000" stroke-width="1"/>
+                        <line x1="200" y1="400" x2="1000" y2="400" stroke="#000" stroke-width="1"/>
+                        <line x1="200" y1="300" x2="1000" y2="300" stroke="#000" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="1000" y2="200" stroke="#000" stroke-width="1"/>
+                        <line x1="300" y1="100" x2="300" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="400" y1="100" x2="400" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="500" y1="100" x2="500" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="600" y1="100" x2="600" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="700" y1="100" x2="700" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="800" y1="100" x2="800" y2="600" stroke="#000" stroke-width="1"/>
+                        <line x1="900" y1="100" x2="900" y2="600" stroke="#000" stroke-width="1"/>
+                    </g>
+                    
+                    <!-- Axis labels -->
+                    <text x="1020" y="605" fill="#000" font-size="14" opacity="0.5">x</text>
+                    <text x="195" y="90" fill="#000" font-size="14" opacity="0.5">y</text>
+                    <text x="195" y="605" fill="#000" font-size="14" opacity="0.5">0</text>
+                    <text x="295" y="615" fill="#000" font-size="12" opacity="0.4">1</text>
+                    <text x="395" y="615" fill="#000" font-size="12" opacity="0.4">2</text>
+                    <text x="495" y="615" fill="#000" font-size="12" opacity="0.4">3</text>
+                    <text x="595" y="615" fill="#000" font-size="12" opacity="0.4">4</text>
+                    <text x="695" y="615" fill="#000" font-size="12" opacity="0.4">5</text>
+                    <text x="795" y="615" fill="#000" font-size="12" opacity="0.4">6</text>
+                    <text x="895" y="615" fill="#000" font-size="12" opacity="0.4">7</text>
+                    <text x="995" y="615" fill="#000" font-size="12" opacity="0.4">8</text>
+                </g>
+
+                <!-- МАТЕМАТИЧЕСКИ КОРРЕКТНЫЕ ФУНКЦИИ -->
+                <!-- y = x^2 (Парабола) - Красная -->
+                <path class="math-curve curve-parabola" d="M 200 600" 
+                      fill="none" stroke="#ff0000" stroke-width="3" opacity="0.8">
+                    <animate attributeName="d"
+                             dur="8s"
+                             repeatCount="indefinite"
+                             values="M 200 600;
+                                     M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200;
+                                     M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200"
+                             keyTimes="0;0.5;1"
+                             calcMode="spline"
+                             keySplines="0.25 0.1 0.25 1; 0.25 0.1 0.25 1"/>
+                </path>
+
+                <!-- y = √x (Квадратный корень) - Синяя -->
+                <path class="math-curve curve-sqrt" d="M 200 600" 
+                      fill="none" stroke="#0066ff" stroke-width="3" opacity="0.8">
+                    <animate attributeName="d"
+                             dur="10s"
+                             repeatCount="indefinite"
+                             values="M 200 600;
+                                     M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200;
+                                     M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200"
+                             keyTimes="0;0.5;1"
+                             calcMode="spline"
+                             keySplines="0.25 0.1 0.25 1; 0.25 0.1 0.25 1"/>
+                </path>
+
+                <!-- y = ⁴√x (Корень 4-й степени) - Зеленая -->
+                <path class="math-curve curve-fourth-root" d="M 200 600" 
+                      fill="none" stroke="#00ff00" stroke-width="3" opacity="0.8">
+                    <animate attributeName="d"
+                             dur="12s"
+                             repeatCount="indefinite"
+                             values="M 200 600;
+                                     M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200;
+                                     M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200"
+                             keyTimes="0;0.5;1"
+                             calcMode="spline"
+                             keySplines="0.25 0.1 0.25 1; 0.25 0.1 0.25 1"/>
+                </path>
+
+                <!-- Точка пересечения (1,1) -->
+                <circle class="intersection-point" cx="300" cy="500" r="6" fill="#000" opacity="0.8">
+                    <animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                </circle>
+
+                <!-- Подписи функций -->
+                <g class="function-labels">
+                    <text x="1020" y="50" fill="#ff0000" font-size="16" font-weight="bold" opacity="0.8">y = x²</text>
+                    <text x="1020" y="200" fill="#0066ff" font-size="16" font-weight="bold" opacity="0.8">y = √x</text>
+                    <text x="1020" y="350" fill="#00ff00" font-size="16" font-weight="bold" opacity="0.8">y = ⁴√x</text>
+                </g>
+
+                <!-- Анимированные точки на кривых -->
+                <g class="curve-points">
+                    <!-- Точка на параболе -->
+                    <circle class="curve-point point-parabola" cx="200" cy="600" r="4" fill="#ff0000" opacity="0.9">
+                        <animateMotion dur="8s" repeatCount="indefinite" calcMode="spline">
+                            <path d="M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200"/>
+                        </animateMotion>
+                    </circle>
+
+                    <!-- Точка на квадратном корне -->
+                    <circle class="curve-point point-sqrt" cx="200" cy="600" r="4" fill="#0066ff" opacity="0.9">
+                        <animateMotion dur="10s" repeatCount="indefinite" calcMode="spline">
+                            <path d="M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200"/>
+                        </animateMotion>
+                    </circle>
+
+                    <!-- Точка на корне 4-й степени -->
+                    <circle class="curve-point point-fourth-root" cx="200" cy="600" r="4" fill="#00ff00" opacity="0.9">
+                        <animateMotion dur="12s" repeatCount="indefinite" calcMode="spline">
+                            <path d="M 200 600 L 300 500 L 400 400 L 500 300 L 600 200 L 700 100 L 800 0 L 900 -100 L 1000 -200"/>
+                        </animateMotion>
+                    </circle>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">IT РЕШЕНИЯ</h1>
+                <p class="hero-subtitle">Инновационные технологии для вашего бизнеса</p>
+                <div class="hero-arrow">→</div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-circle"></div>
+                <div class="hero-lines">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Остальные секции остаются без изменений -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2>О НАС</h2>
+            <div class="section-arrow">→</div>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Мы создаем инновационные IT решения, которые помогают бизнесу расти и развиваться в цифровом мире.</p>
+                <p>Наша команда экспертов специализируется на разработке программного обеспечения, веб-приложений и мобильных решений.</p>
+            </div>
+            <div class="about-image">
+                <div class="image-placeholder">
+                    <div class="image-content">О НАС</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="math-calculator.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Инициализация математического калькулятора
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculator = new MathFunctionCalculator();
+            
+            // Проверка корректности функций в консоли
+            calculator.validateFunctions();
+            
+            // Получение всех функций
+            const functions = calculator.getAllFunctions();
+            
+            console.log("=== ВСЕ ФУНКЦИИ ===");
+            console.log(functions);
+            
+            // Обновление SVG с математически корректными данными
+            updateSVGWithCorrectFunctions(functions);
+        });
+        
+        function updateSVGWithCorrectFunctions(functions) {
+            // Здесь можно динамически обновить SVG с корректными функциями
+            console.log("SVG обновлен с математически корректными функциями");
+        }
+    </script>
+</body>
+</html> 

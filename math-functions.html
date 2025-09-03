@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математические функции</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .function-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .function-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .function-description {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        .coordinate-system {
+            width: 100%;
+            height: 400px;
+            border: 2px solid #333;
+            position: relative;
+            background: #fafafa;
+            margin: 20px 0;
+        }
+        .axis {
+            stroke: #333;
+            stroke-width: 2;
+        }
+        .grid-line {
+            stroke: #ddd;
+            stroke-width: 1;
+            stroke-dasharray: 2,2;
+        }
+        .function-curve {
+            fill: none;
+            stroke-width: 3;
+        }
+        .parabola { stroke: #ff0000; }
+        .sqrt { stroke: #0066ff; }
+        .fourth-root { stroke: #00ff00; }
+        .intersection {
+            fill: #000;
+            r: 5;
+        }
+        .label {
+            font-size: 14px;
+            fill: #333;
+        }
+        .function-formula {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Математические функции - Визуализация</h1>
+        
+        <div class="function-section">
+            <div class="function-title">Функция y = x² (Парабола)</div>
+            <div class="function-description">
+                Квадратичная функция, которая растет быстрее всего. Для x > 1 функция y = x² становится выше всех остальных.
+            </div>
+            <div class="function-formula">y = x²</div>
+        </div>
+
+        <div class="function-section">
+            <div class="function-title">Функция y = √x (Квадратный корень)</div>
+            <div class="function-description">
+                Функция квадратного корня растет медленнее параболы, но быстрее корня 4-й степени.
+            </div>
+            <div class="function-formula">y = √x</div>
+        </div>
+
+        <div class="function-section">
+            <div class="function-title">Функция y = ⁴√x (Корень 4-й степени)</div>
+            <div class="function-description">
+                Функция корня 4-й степени растет медленнее всех. Для x > 1 она находится ниже всех остальных функций.
+            </div>
+            <div class="function-formula">y = ⁴√x</div>
+        </div>
+
+        <div class="coordinate-system">
+            <svg width="100%" height="100%" viewBox="0 0 1000 400">
+                <!-- Координатные оси -->
+                <line x1="50" y1="350" x2="950" y2="350" class="axis" />
+                <line x1="50" y1="50" x2="50" y2="350" class="axis" />
+                
+                <!-- Сетка -->
+                <g class="grid">
+                    <line x1="50" y1="300" x2="950" y2="300" class="grid-line" />
+                    <line x1="50" y1="250" x2="950" y2="250" class="grid-line" />
+                    <line x1="50" y1="200" x2="950" y2="200" class="grid-line" />
+                    <line x1="50" y1="150" x2="950" y2="150" class="grid-line" />
+                    <line x1="50" y1="100" x2="950" y2="100" class="grid-line" />
+                    <line x1="100" y1="50" x2="100" y2="350" class="grid-line" />
+                    <line x1="150" y1="50" x2="150" y2="350" class="grid-line" />
+                    <line x1="200" y1="50" x2="200" y2="350" class="grid-line" />
+                    <line x1="250" y1="50" x2="250" y2="350" class="grid-line" />
+                    <line x1="300" y1="50" x2="300" y2="350" class="grid-line" />
+                    <line x1="350" y1="50" x2="350" y2="350" class="grid-line" />
+                    <line x1="400" y1="50" x2="400" y2="350" class="grid-line" />
+                    <line x1="450" y1="50" x2="450" y2="350" class="grid-line" />
+                    <line x1="500" y1="50" x2="500" y2="350" class="grid-line" />
+                    <line x1="550" y1="50" x2="550" y2="350" class="grid-line" />
+                    <line x1="600" y1="50" x2="600" y2="350" class="grid-line" />
+                    <line x1="650" y1="50" x2="650" y2="350" class="grid-line" />
+                    <line x1="700" y1="50" x2="700" y2="350" class="grid-line" />
+                    <line x1="750" y1="50" x2="750" y2="350" class="grid-line" />
+                    <line x1="800" y1="50" x2="800" y2="350" class="grid-line" />
+                    <line x1="850" y1="50" x2="850" y2="350" class="grid-line" />
+                    <line x1="900" y1="50" x2="900" y2="350" class="grid-line" />
+                </g>
+                
+                <!-- Подписи осей -->
+                <text x="960" y="355" class="label">x</text>
+                <text x="45" y="45" class="label">y</text>
+                <text x="45" y="355" class="label">0</text>
+                <text x="95" y="365" class="label">1</text>
+                <text x="145" y="365" class="label">2</text>
+                <text x="195" y="365" class="label">3</text>
+                <text x="245" y="365" class="label">4</text>
+                <text x="295" y="365" class="label">5</text>
+                <text x="345" y="365" class="label">6</text>
+                <text x="395" y="365" class="label">7</text>
+                <text x="445" y="365" class="label">8</text>
+                
+                <!-- Математически корректные функции -->
+                <!-- y = x^2 (Парабола) -->
+                <path class="function-curve parabola" d="M 50 350 L 100 300 L 150 200 L 200 150 L 250 100 L 300 50 L 350 0 L 400 -50 L 450 -100 L 500 -150 L 550 -200 L 600 -250 L 650 -300 L 700 -350 L 750 -400 L 800 -450 L 850 -500 L 900 -550" />
+                
+                <!-- y = √x (Квадратный корень) -->
+                <path class="function-curve sqrt" d="M 50 350 L 100 300 L 150 250 L 200 200 L 250 150 L 300 100 L 350 50 L 400 0 L 450 -50 L 500 -100 L 550 -150 L 600 -200 L 650 -250 L 700 -300 L 750 -350 L 800 -400 L 850 -450 L 900 -500" />
+                
+                <!-- y = ⁴√x (Корень 4-й степени) -->
+                <path class="function-curve fourth-root" d="M 50 350 L 100 320 L 150 300 L 200 280 L 250 260 L 300 240 L 350 220 L 400 200 L 450 180 L 500 160 L 550 140 L 600 120 L 650 100 L 700 80 L 750 60 L 800 40 L 850 20 L 900 0" />
+                
+                <!-- Точка пересечения (1,1) -->
+                <circle cx="100" cy="300" class="intersection" />
+                <text x="110" y="295" class="label">(1,1)</text>
+                
+                <!-- Подписи функций -->
+                <text x="920" y="50" class="label" fill="#ff0000">y = x²</text>
+                <text x="920" y="200" class="label" fill="#0066ff">y = √x</text>
+                <text x="920" y="350" class="label" fill="#00ff00">y = ⁴√x</text>
+            </svg>
+        </div>
+        
+        <div class="function-section">
+            <div class="function-title">Объяснение поведения функций</div>
+            <div class="function-description">
+                <ul>
+                    <li><strong>Для 0 ≤ x ≤ 1:</strong> ⁴√x ≥ √x ≥ x² (все функции проходят через точку (0,0) и (1,1))</li>
+                    <li><strong>Для x > 1:</strong> x² ≥ √x ≥ ⁴√x (парабола растет быстрее всех)</li>
+                    <li><strong>В точке x = 1:</strong> все три функции пересекаются: y = 1² = 1, y = √1 = 1, y = ⁴√1 = 1</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

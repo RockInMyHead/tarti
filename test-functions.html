@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест математических функций</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .function-display {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #000;
+            border-radius: 5px;
+        }
+        .function-title {
+            color: #ff0000;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .coordinates {
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: #f9f9f9;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+        .svg-container {
+            border: 2px solid #000;
+            background: white;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Тест математических функций</h1>
+        <p>Проверка правильности координат для математических функций</p>
+
+        <div class="function-display">
+            <div class="function-title">y = x² (Парабола)</div>
+            <div class="coordinates">
+                x=0, y=0 → (200, 600)<br>
+                x=1, y=1 → (300, 500)<br>
+                x=2, y=4 → (400, 400)<br>
+                x=3, y=9 → (500, 300)<br>
+                x=4, y=16 → (600, 200)<br>
+                x=5, y=25 → (700, 100)<br>
+                x=6, y=36 → (800, 0)<br>
+                x=7, y=49 → (900, -100)<br>
+                x=8, y=64 → (1000, -200)
+            </div>
+        </div>
+
+        <div class="function-display">
+            <div class="function-title" style="color: #0066ff;">y = √x (Квадратный корень)</div>
+            <div class="coordinates">
+                x=0, y=0 → (200, 600)<br>
+                x=1, y=1 → (300, 500)<br>
+                x=2, y=1.41 → (400, 486)<br>
+                x=3, y=1.73 → (500, 473)<br>
+                x=4, y=2 → (600, 460)<br>
+                x=5, y=2.24 → (700, 447)<br>
+                x=6, y=2.45 → (800, 434)<br>
+                x=7, y=2.65 → (900, 421)<br>
+                x=8, y=2.83 → (1000, 408)
+            </div>
+        </div>
+
+        <div class="function-display">
+            <div class="function-title" style="color: #00ff00;">y = ⁴√x (Корень 4-й степени)</div>
+            <div class="coordinates">
+                x=0, y=0 → (200, 600)<br>
+                x=1, y=1 → (300, 500)<br>
+                x=2, y=1.19 → (400, 494)<br>
+                x=3, y=1.32 → (500, 489)<br>
+                x=4, y=1.41 → (600, 486)<br>
+                x=5, y=1.50 → (700, 482)<br>
+                x=6, y=1.57 → (800, 479)<br>
+                x=7, y=1.63 → (900, 476)<br>
+                x=8, y=1.68 → (1000, 473)
+            </div>
+        </div>
+
+        <div class="svg-container">
+            <svg viewBox="0 0 1200 800" width="100%" height="400">
+                <!-- Coordinate System -->
+                <line x1="200" y1="600" x2="1000" y2="600" stroke="#000" stroke-width="2"/>
+                <line x1="200" y1="100" x2="200" y2="600" stroke="#000" stroke-width="2"/>
+
+                <!-- Grid lines -->
+                <line x1="200" y1="500" x2="1000" y2="500" stroke="#ddd" stroke-width="1"/>
+                <line x1="200" y1="400" x2="1000" y2="400" stroke="#ddd" stroke-width="1"/>
+                <line x1="200" y1="300" x2="1000" y2="300" stroke="#ddd" stroke-width="1"/>
+                <line x1="200" y1="200" x2="1000" y2="200" stroke="#ddd" stroke-width="1"/>
+                <line x1="300" y1="100" x2="300" y2="600" stroke="#ddd" stroke-width="1"/>
+                <line x1="400" y1="100" x2="400" y2="600" stroke="#ddd" stroke-width="1"/>
+                <line x1="500" y1="100" x2="500" y2="600" stroke="#ddd" stroke-width="1"/>
+                <line x1="600" y1="100" x2="600" y2="600" stroke="#ddd" stroke-width="1"/>
+                <line x1="700" y1="100" x2="700" y2="600" stroke="#ddd" stroke-width="1"/>
+                <line x1="800" y1="100" x2="800" y2="600" stroke="#ddd" stroke-width="1"/>
+                <line x1="900" y1="100" x2="900" y2="600" stroke="#ddd" stroke-width="1"/>
+
+                <!-- Mathematical Functions with Drawing Effect -->
+                <path d="M 200 600 L 250 550 L 300 500 L 350 450 L 400 400 L 450 350 L 500 300 L 550 250 L 600 200 L 650 150 L 700 100 L 750 50 L 800 0 L 850 -50 L 900 -100 L 950 -150 L 1000 -200"
+                      fill="none" stroke="#ff0000" stroke-width="3" opacity="0.8" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
+                    <animate attributeName="stroke-dashoffset"
+                             dur="8s"
+                             repeatCount="indefinite"
+                             values="1000; 0; 0"
+                             keyTimes="0; 0.5; 1"
+                             calcMode="linear"/>
+                </path>
+                <text x="1020" y="50" fill="#ff0000" font-size="16" font-weight="bold">y = x²</text>
+
+                <path d="M 200 600 L 250 580 L 300 560 L 350 540 L 400 520 L 450 500 L 500 480 L 550 460 L 600 440 L 650 420 L 700 400 L 750 380 L 800 360 L 850 340 L 900 320 L 950 300 L 1000 280"
+                      fill="none" stroke="#0066ff" stroke-width="3" opacity="0.8" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
+                    <animate attributeName="stroke-dashoffset"
+                             dur="10s"
+                             repeatCount="indefinite"
+                             values="1000; 0; 0"
+                             keyTimes="0; 0.5; 1"
+                             calcMode="linear"/>
+                </path>
+                <text x="1020" y="280" fill="#0066ff" font-size="16" font-weight="bold">y = √x</text>
+
+                <path d="M 200 600 L 250 590 L 300 580 L 350 570 L 400 560 L 450 550 L 500 540 L 550 530 L 600 520 L 650 510 L 700 500 L 750 490 L 800 480 L 850 470 L 900 460 L 950 450 L 1000 440"
+                      fill="none" stroke="#00ff00" stroke-width="3" opacity="0.8" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000">
+                    <animate attributeName="stroke-dashoffset"
+                             dur="12s"
+                             repeatCount="indefinite"
+                             values="1000; 0; 0"
+                             keyTimes="0; 0.5; 1"
+                             calcMode="linear"/>
+                </path>
+                <text x="1020" y="440" fill="#00ff00" font-size="16" font-weight="bold">y = ⁴√x</text>
+            </svg>
+        </div>
+
+        <p><a href="index.html">← Вернуться к главной странице</a></p>
+    </div>
+
+    <script src="math-calculator.js"></script>
+    <script>
+        // Проверка математических функций
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof MathFunctionCalculator !== 'undefined') {
+                const calculator = new MathFunctionCalculator();
+
+                console.log("=== ТЕСТИРОВАНИЕ МАТЕМАТИЧЕСКИХ ФУНКЦИЙ ===");
+
+                // Тестируем параболу
+                console.log("Парабола y = x²:");
+                const parabolaPoints = calculator.generateParabolaPoints(8, 0.5);
+                parabolaPoints.forEach(point => {
+                    console.log(`x=${((point.x - 200) / 100).toFixed(1)}, y=${((600 - point.y) / 100).toFixed(1)} → (${point.x}, ${point.y})`);
+                });
+
+                // Тестируем квадратный корень
+                console.log("\nКвадратный корень y = √x:");
+                const sqrtPoints = calculator.generateSquareRootPoints(64, 2);
+                sqrtPoints.forEach(point => {
+                    console.log(`x=${((point.x - 200) / 100).toFixed(1)}, y=${((600 - point.y) / 100).toFixed(2)} → (${point.x}, ${point.y})`);
+                });
+
+                // Тестируем корень 4-й степени
+                console.log("\nКорень 4-й степени y = ⁴√x:");
+                const fourthRootPoints = calculator.generateFourthRootPoints(256, 4);
+                fourthRootPoints.forEach(point => {
+                    console.log(`x=${((point.x - 200) / 100).toFixed(1)}, y=${((600 - point.y) / 100).toFixed(2)} → (${point.x}, ${point.y})`);
+                });
+            } else {
+                console.error("MathFunctionCalculator не найден!");
+            }
+        });
+    </script>
+</body>
+</html>

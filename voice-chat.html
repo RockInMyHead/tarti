@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TARTI - Голосовой ИИ Ассистент</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="brand-circle"></div>
+                <span class="brand-text">TARTI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#team">Веб-разработка</a></li>
+                <li><a href="index.html#services">Услуги</a></li>
+                <li><a href="index.html#portfolio">Портфолио</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+                <li><a href="chat.html">Текстовый чат</a></li>
+                <li><a href="voice-chat.html" class="voice-nav-btn active">🎤 Голосовой чат</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Voice Chat Section -->
+    <section class="chat-section">
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="chat-title">🎤 ГОЛОСОВОЙ ИИ АССИСТЕНТ</div>
+                <div class="chat-buttons">
+                    <button class="voice-btn" id="voice-toggle">🎙️ Включить микрофон</button>
+                    <button class="settings-btn">⚙️ Настройки</button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Привет! Я ваш голосовой ИИ-ассистент. Напишите сообщение или используйте голосовой ввод.</p>
+                        <div class="audio-controls">
+                            <button class="play-btn" onclick="playWelcomeMessage()">🔊 Прослушать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-section">
+                <input type="text" id="chat-input" placeholder="Введите ваше сообщение..." class="chat-input">
+                <button id="send-button" class="send-button">Отправить</button>
+                <button id="voice-record-btn" class="voice-record-btn">🎤</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Element for Playback -->
+    <audio id="audio-player" style="display: none;"></audio>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-circle"></div>
+                <span>TARTI</span>
+            </div>
+            <p>&copy; 2024 TARTI. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Голосовой чат с OpenAI и Eleven Labs
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-button');
+            const voiceRecordBtn = document.getElementById('voice-record-btn');
+            const voiceToggleBtn = document.getElementById('voice-toggle');
+            const audioPlayer = document.getElementById('audio-player');
+
+            let isVoiceEnabled = false;
+            let mediaRecorder = null;
+            let audioChunks = [];
+
+            // Функция добавления сообщения пользователя
+            function addUserMessage(message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user-message';
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <p>${message}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Функция добавления сообщения бота
+            function addBotMessage(message, audioBase64 = null) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot-message';
+                let audioControls = '';
+
+                if (audioBase64) {
+                    audioControls = `
+                        <div class="audio-controls">
+                            <button class="play-btn" onclick="playAudio('${audioBase64}')">🔊 Прослушать</button>
+                        </div>
+                    `;
+                }
+
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <p>${message}</p>
+                        ${audioControls}
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Функция воспроизведения аудио из base64
+            window.playAudio = function(audioBase64) {
+                const audioData = `data:audio/mpeg;base64,${audioBase64}`;
+                audioPlayer.src = audioData;
+                audioPlayer.play().catch(e => console.error('Ошибка воспроизведения:', e));
+            };
+
+            // Функция воспроизведения приветственного сообщения
+            window.playWelcomeMessage = function() {
+                // Здесь можно добавить предварительно записанное приветствие
+                console.log('Воспроизведение приветствия');
+            };
+
+            // Обработчик отправки сообщения
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addUserMessage(message);
+                    chatInput.value = '';
+
+                    // Показываем индикатор загрузки
+                    const loadingDiv = document.createElement('div');
+                    loadingDiv.className = 'message bot-message loading';
+                    loadingDiv.innerHTML = '<div class="message-content"><p>Думаю и говорю...</p></div>';
+                    chatMessages.appendChild(loadingDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // Отправляем запрос к voice-chat API
+                    fetch('/api/voice-chat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            message: message
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Убираем индикатор загрузки
+                        chatMessages.removeChild(loadingDiv);
+
+                        if (data.text_response) {
+                            addBotMessage(data.text_response, data.audio_base64);
+
+                            // Автоматически воспроизводим голос, если он доступен
+                            if (data.audio_base64 && isVoiceEnabled) {
+                                setTimeout(() => {
+                                    playAudio(data.audio_base64);
+                                }, 500);
+                            }
+                        } else {
+                            addBotMessage('Извините, произошла ошибка. Попробуйте еще раз.');
+                        }
+                    })
+                    .catch(error => {
+                        // Убираем индикатор загрузки
+                        chatMessages.removeChild(loadingDiv);
+
+                        console.error('Error:', error);
+                        addBotMessage('Извините, произошла ошибка соединения. Попробуйте еще раз.');
+                    });
+                }
+            }
+
+            // Обработчик голосового ввода
+            function startVoiceRecording() {
+                if (!isVoiceEnabled) {
+                    alert('Сначала включите микрофон в настройках');
+                    return;
+                }
+
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        mediaRecorder = new MediaRecorder(stream);
+                        audioChunks = [];
+
+                        mediaRecorder.ondataavailable = event => {
+                            audioChunks.push(event.data);
+                        };
+
+                        mediaRecorder.onstop = () => {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                            // Здесь можно добавить распознавание речи
+                            // Пока просто показываем сообщение
+                            addUserMessage('🎤 Голосовое сообщение (функция в разработке)');
+                        };
+
+                        mediaRecorder.start();
+                        voiceRecordBtn.classList.add('recording');
+                        voiceRecordBtn.textContent = '⏹️';
+
+                        // Автоматически останавливаем через 5 секунд
+                        setTimeout(() => {
+                            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                                stopVoiceRecording();
+                            }
+                        }, 5000);
+                    })
+                    .catch(error => {
+                        console.error('Ошибка доступа к микрофону:', error);
+                        alert('Не удалось получить доступ к микрофону');
+                    });
+            }
+
+            function stopVoiceRecording() {
+                if (mediaRecorder && mediaRecorder.state === 'recording') {
+                    mediaRecorder.stop();
+                    voiceRecordBtn.classList.remove('recording');
+                    voiceRecordBtn.textContent = '🎤';
+                }
+            }
+
+            // Переключение голосового режима
+            voiceToggleBtn.addEventListener('click', function() {
+                isVoiceEnabled = !isVoiceEnabled;
+                if (isVoiceEnabled) {
+                    voiceToggleBtn.textContent = '🎙️ Выключить микрофон';
+                    voiceToggleBtn.classList.add('active');
+                } else {
+                    voiceToggleBtn.textContent = '🎙️ Включить микрофон';
+                    voiceToggleBtn.classList.remove('active');
+                }
+            });
+
+            // Обработчики событий
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Голосовой ввод
+            voiceRecordBtn.addEventListener('click', function() {
+                if (mediaRecorder && mediaRecorder.state === 'recording') {
+                    stopVoiceRecording();
+                } else {
+                    startVoiceRecording();
+                }
+            });
+
+            // Фокус на поле ввода
+            chatInput.focus();
+
+            // Мобильное меню
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+        });
+    </script>
+
+    <style>
+        .voice-record-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .voice-record-btn.recording {
+            background: #dc3545;
+            animation: pulse 1s infinite;
+        }
+
+        .voice-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn.active {
+            background: #dc3545;
+        }
+
+        .audio-controls {
+            margin-top: 10px;
+        }
+
+        .play-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .settings-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .loading {
+            opacity: 0.7;
+        }
+    </style>
+</body>
+</html>
